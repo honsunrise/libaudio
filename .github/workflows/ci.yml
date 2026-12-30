@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install nightly rustfmt
+        run: |
+          rustup toolchain install nightly-2026-11-08 --profile minimal --component rustfmt
+          echo "RUSTFMT=$(rustup which --toolchain nightly-2026-11-08 rustfmt)" >> "$GITHUB_ENV"
+
+      - uses: taiki-e/install-action@taplo
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: |
+          taplo format --check
+          cargo fmt --all -- --check
+
+      - name: Check docs and package
+        run: |
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
+          cargo package -p libaudio --list | tee /tmp/libaudio-pkg.list
+          grep -qx 'LICENSE-APACHE' /tmp/libaudio-pkg.list
+          cargo package -p nsh-audio --list | tee /tmp/nsh-audio-pkg.list
+          grep -qx 'LICENSE-APACHE' /tmp/nsh-audio-pkg.list
+
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux system libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+
+      - name: Run Clippy
+        shell: bash
+        run: |
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo clippy -p libaudio --no-default-features --all-targets -- -D warnings
+          cargo clippy -p libaudio --features device --all-targets -- -D warnings
+          cargo clippy -p nsh-audio --no-default-features --all-targets -- -D warnings
+          cargo clippy -p nsh-audio --features device --all-targets -- -D warnings
+
+      - name: Run tests (workspace, standalone core, device feature, and headless TSX example E2E)
+        shell: bash
+        run: |
+          cargo test --workspace
+          cargo test -p libaudio --no-default-features
+          cargo test -p libaudio --features device
+          cargo test -p nsh-audio --no-default-features
+          cargo test -p nsh-audio --features device

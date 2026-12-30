@@ -1,0 +1,61 @@
+[package]
+name = "nsh-audio"
+version = "0.1.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Audio decoding, resampling, FFT spectrum analysis, multi-track mixing, and waveform UI component for Native Shell (nshm)"
+homepage.workspace = true
+repository.workspace = true
+keywords = ["nsh", "nshm", "audio", "dsp", "fft"]
+categories = ["multimedia::audio"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/README.md",
+  "/examples/audio-studio/*.ts",
+  "/examples/audio-studio/*.tsx",
+  "/examples/audio-studio/*.json",
+  "/examples/audio-studio/samples/tone.wav",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/nsh.json",
+]
+
+[package.metadata.nsh.features.device.ios.infoPlist]
+NSMicrophoneUsageDescription = "Record and monitor audio input devices."
+
+[package.metadata.nsh.features.device.macos.infoPlist]
+NSMicrophoneUsageDescription = "Record and monitor audio input devices."
+
+[package.metadata.nsh.features.device.android]
+permissions = ["android.permission.RECORD_AUDIO"]
+
+[features]
+default = ["nsh"]
+nsh = ["dep:nsh-core", "libaudio/nsh"]
+device = ["libaudio/device"]
+
+[dependencies]
+libaudio = { version = "=0.1.1", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+same-file = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"

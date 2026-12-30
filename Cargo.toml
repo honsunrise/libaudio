@@ -1,0 +1,66 @@
+[workspace]
+members = [".", "crates/nsh-audio"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+homepage = "https://github.com/honsunrise/libaudio"
+repository = "https://github.com/honsunrise/libaudio"
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
+
+[package]
+name = "libaudio"
+version = "0.1.1"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure-Rust audio decoding, resampling, FFT spectrum analysis, waveform peak/RMS extraction, multi-track mixing, WAV encoding, and optional OS device enumeration"
+homepage.workspace = true
+repository.workspace = true
+keywords = ["audio", "dsp", "fft", "resampler", "mixer"]
+categories = ["multimedia::audio"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+device = ["dep:cpal"]
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+cpal = { version = "0.18", optional = true }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+rubato = "5.2"
+rustfft = "6"
+serde = { version = "1", features = ["derive"] }
+symphonia = { version = "0.6", features = [
+  "flac",
+  "mp3",
+  "ogg",
+  "pcm",
+  "vorbis",
+  "wav",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
