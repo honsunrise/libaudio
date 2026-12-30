@@ -1,11 +1,10 @@
 [package]
 name = "nsh-audio"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 description = "Audio decoding, resampling, FFT spectrum analysis, multi-track mixing, and waveform UI component for Native Shell (nshm)"
-homepage.workspace = true
 repository.workspace = true
 keywords = ["nsh", "nshm", "audio", "dsp", "fft"]
 categories = ["multimedia::audio"]
@@ -38,8 +37,8 @@ nsh = ["dep:nsh-core", "libaudio/nsh"]
 device = ["libaudio/device"]
 
 [dependencies]
-libaudio = { version = "=0.1.1", path = "../..", default-features = false }
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+libaudio = { version = "=0.1.2", path = "../..", default-features = false }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -51,9 +50,9 @@ same-file = "1"
 tempfile = "3"
 
 [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
-nsh-core = { version = "0.11.1", features = ["declarations"] }
-nsh-engine = { version = "0.11.1", default-features = false }
-nsh-testing = { version = "0.11.1", features = ["bundle"] }
+nsh-core = { version = "0.12.0", features = ["declarations"] }
+nsh-engine = { version = "0.12.0", default-features = false }
+nsh-testing = { version = "0.12.0", features = ["bundle"] }
 
 [lints.rust]
 missing_docs = "deny"

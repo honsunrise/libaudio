@@ -1,6 +1,6 @@
 # nsh-audio Examples
 
-Standalone [Native Shell (NSH)](https://nsh.dev) (`0.11.1`) TSX application demonstrating pure-Rust audio decoding, sinc resampling, Hann-windowed FFT spectrum & band metering, multi-track stereo mixing, and reactive `<AudioWaveform />` rendering with `nsh-audio` (backed by `libaudio`).
+Standalone [Native Shell (NSH)](https://nsh.dev) (`0.12.0`) TSX application demonstrating pure-Rust audio decoding, sinc resampling, Hann-windowed FFT spectrum & band metering, multi-track stereo mixing, and reactive `<AudioWaveform />` rendering with `nsh-audio` (backed by `libaudio`).
 
 | Example | APIs Demonstrated | Capabilities |
 | --- | --- | --- |

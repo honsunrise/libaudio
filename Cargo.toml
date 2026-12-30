@@ -4,9 +4,8 @@ resolver = "3"
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
-homepage = "https://github.com/honsunrise/libaudio"
 repository = "https://github.com/honsunrise/libaudio"
 
 [workspace.lints.rust]
@@ -16,12 +15,11 @@ unsafe_op_in_unsafe_fn = "deny"
 
 [package]
 name = "libaudio"
-version = "0.1.1"
+version = "0.1.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 description = "Pure-Rust audio decoding, resampling, FFT spectrum analysis, waveform peak/RMS extraction, multi-track mixing, WAV encoding, and optional OS device enumeration"
-homepage.workspace = true
 repository.workspace = true
 keywords = ["audio", "dsp", "fft", "resampler", "mixer"]
 categories = ["multimedia::audio"]
@@ -43,7 +41,7 @@ nsh = ["dep:nsh-core"]
 
 [dependencies]
 cpal = { version = "0.18", optional = true }
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 rubato = "5.2"
 rustfft = "6"
 serde = { version = "1", features = ["derive"] }
